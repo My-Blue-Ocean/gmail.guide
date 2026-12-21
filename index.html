@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail: Zero to Hero | Send, Organize and Stay Safe</title>
+<meta name="description" content="A friendly, step-by-step guide for complete beginners on Gmail: send and reply, organize with labels and filters, search, spot scams, secure your account and save time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gmail: Zero to Hero">
+<meta property="og:description" content="Send, organize and stay safe with Gmail, one simple level at a time.">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Cpath d='M18 40l10-18 8 12 5-7 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1f2328; --muted:#5a6270;
+  --border:#e2dfd6; --brand:#2f6f6a; --brand-2:#c9792b; --brand-soft:#e3f0ee;
+  --tip:#2f6f6a; --tip-bg:#e6f2f0; --warn:#9a4d0b; --warn-bg:#fbefe1; --check:#3d5a99; --check-bg:#e9eef9;
+  --code-bg:#1e2430; --code-text:#e6e9ef; --c-tag:#7fc8f8; --c-attr:#f5c26b; --c-str:#a8e0a0; --c-com:#8a94a6; --c-cmd:#f39ab8;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#232832; --text:#e7e9ee; --muted:#a3abb8;
+  --border:#2e3440; --brand:#6cc3b9; --brand-2:#f0a95c; --brand-soft:#1f3532;
+  --tip:#7fd3c8; --tip-bg:#1b2f2d; --warn:#f3b36f; --warn-bg:#352718; --check:#9db7f5; --check-bg:#1e2740;
+  --code-bg:#0f1218; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{flex:none}
+.top .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.toc{position:sticky;top:calc(var(--header-h) + 20px);align-self:start;max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;padding:8px 4px 24px 0}
+.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.toc .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.toc a.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.toc .overall{margin:16px 12px 0;font-size:.85rem;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+
+main{min-width:0;padding-bottom:80px}
+
+/* Hero */
+.hero{margin:32px 0 8px;padding:48px 40px;border-radius:24px;background:
+  radial-gradient(1200px 300px at 100% 0,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 60%),
+  linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 1.2em;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+.hero > svg{width:100%;height:auto}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.path li{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Sections */
+section.level{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 40px;margin:28px 0;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 10px;border-radius:16px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:1.15rem}
+.level-head h2{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.01em}
+.level-head .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.level-head > div{flex:1;min-width:220px}
+.goal{margin:20px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.goal strong{color:var(--brand)}
+h3{font-size:1.2rem;margin:1.6em 0 .4em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps > li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps > li:last-child::after{display:none}
+kbd,.ui{font-family:var(--font);font-size:.85em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.ui{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+dfn{font-style:normal;font-weight:600;border-bottom:2px dotted var(--brand-2)}
+
+/* Callouts */
+.callout{display:flex;gap:14px;margin:18px 0;padding:14px 18px;border-radius:12px;border-left:4px solid;font-size:.97rem}
+.callout svg{flex:none;margin-top:4px}
+.callout p{margin:0}
+.callout .t{font-weight:700;display:block}
+.tip{background:var(--tip-bg);border-color:var(--tip)} .tip .t,.tip svg{color:var(--tip)}
+.warn{background:var(--warn-bg);border-color:var(--warn)} .warn .t,.warn svg{color:var(--warn)}
+.check{background:var(--check-bg);border-color:var(--check)} .check .t,.check svg{color:var(--check)}
+
+/* Code */
+.code{position:relative;margin:16px 0;border-radius:12px;background:var(--code-bg);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:#9aa4b5;border-bottom:1px solid rgba(255,255,255,.07)}
+.copy{border:1px solid rgba(255,255,255,.15);background:transparent;color:#d5dbe5;border-radius:8px;padding:4px 10px;font:600 .78rem var(--font);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.code pre{margin:0;padding:16px;overflow:auto}
+.code code{background:none;padding:0;color:var(--code-text);font-size:.85rem;line-height:1.65}
+.tok-tag{color:var(--c-tag)} .tok-attr{color:var(--c-attr)} .tok-str{color:var(--c-str)} .tok-com{color:var(--c-com);font-style:italic} .tok-cmd{color:var(--c-cmd);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+/* Quiz + complete */
+.quiz{margin-top:28px;padding:20px 22px;border-radius:12px;border:1px dashed var(--border)}
+.quiz h3{margin-top:0}
+.quiz details{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details p{margin:8px 0 0;color:var(--muted)}
+.mistake{margin-top:20px}
+.complete{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.complete input{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.complete label{font-weight:600;cursor:pointer}
+.complete .done-msg{color:var(--brand);font-size:.9rem;display:none}
+.complete input:checked ~ .done-msg{display:inline}
+
+/* Glossary + cheat */
+dl.gloss{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;margin:0}
+dl.gloss dt{font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid var(--border)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cheat div{padding:16px;border-radius:12px;background:var(--surface-2)}
+.cheat h4{margin:0 0 6px;font-size:1rem;color:var(--brand)}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  #menuBtn{display:inline-flex}
+  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+    padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
+  nav.toc.open{transform:none}
+  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim.show{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero > svg{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  section.level{padding:24px 18px}
+  .brand .long{display:none}
+  .btn.ghost{margin:10px 0 0}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  ol.steps > li{padding-left:40px}
+}
+@media print{
+  header.top,nav.toc,.copy,.to-top,.complete,.scrim,.btn{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:12pt}
+  section.level,.hero{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;background:#fff}
+  .quiz details{display:block} .quiz details > *{display:block}
+  .code{background:#f4f4f4} .code code{color:#000} .code .bar{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M18 40l10-18 8 12 5-7 7 13z" fill="#fff"/></svg>
+    <span>Gmail <span class="long">· Zero to Hero</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Your path</h2>
+    <ol id="tocList">
+      <li><a href="#level-0"><span class="dot">0</span>What is Gmail?</a></li>
+      <li><a href="#level-1"><span class="dot">1</span>Look around</a></li>
+      <li><a href="#level-2"><span class="dot">2</span>Write and send</a></li>
+      <li><a href="#level-3"><span class="dot">3</span>Reply and forward</a></li>
+      <li><a href="#level-4"><span class="dot">4</span>Organize your inbox</a></li>
+      <li><a href="#level-5"><span class="dot">5</span>Find any email</a></li>
+      <li><a href="#level-6"><span class="dot">6</span>Stay safe</a></li>
+      <li><a href="#level-7"><span class="dot">7</span>Hero level</a></li>
+      <li><a href="#troubleshooting"><span class="dot">?</span>Troubleshooting</a></li>
+      <li><a href="#cheat-sheet"><span class="dot">★</span>Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="dot">A</span>Glossary</a></li>
+    </ol>
+    <div class="overall">
+      <span id="overallText">0 of 8 levels complete</span>
+      <div class="meter"><span id="overallMeter"></span></div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A beginner's guide · No experience needed</div>
+        <h1>Send, organize and stay safe with Gmail</h1>
+        <p>Gmail is Google's free email, and your Gmail address is also the key to Google Drive, Docs, Sheets, Gemini and more. This guide takes you from writing your first email to keeping an organized inbox. You'll also learn to spot scams and protect your account. Each level has a clear goal, simple steps, a checkpoint and a quick quiz.</p>
+        <a class="btn" href="#level-0">Start at Level 0
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#cheat-sheet">Jump to cheat sheet</a>
+        <ul class="path" aria-label="Levels in this guide">
+          <li>Basics</li><li>Look around</li><li>Send</li><li>Reply</li><li>Organize</li><li>Search</li><li>Stay safe</li><li>Hero</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of an envelope with labels and a shield">
+        <rect x="10" y="20" width="300" height="200" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="40" y="60" width="170" height="120" rx="12" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="3"/>
+        <path d="M44 66l81 62 81-62" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="224" y="62" width="66" height="18" rx="9" fill="var(--brand)"/>
+        <rect x="224" y="88" width="56" height="18" rx="9" fill="var(--brand-2)"/>
+        <rect x="224" y="114" width="62" height="18" rx="9" fill="color-mix(in srgb,var(--brand-2) 45%,transparent)"/>
+        <path d="M256 146l22 8v16c0 14-10 22-22 26-12-4-22-12-22-26v-16z" fill="var(--brand)"/>
+        <path d="M246 168l7 7 13-14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- LEVEL 0 -->
+    <section class="level" id="level-0" aria-labelledby="h-l0">
+      <div class="level-head"><span class="badge">L0</span><div><h2 id="h-l0">What is Gmail?</h2><p class="sub">The big picture, in plain English. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Understand what Gmail is, the parts of an email, and why your Gmail account matters so much.</p>
+
+      <h3>Words you need first</h3>
+      <ul>
+        <li>An <dfn>email address</dfn> looks like <code>name@gmail.com</code>. It's like your mailing address for the internet.</li>
+        <li>The <dfn>inbox</dfn> is where new emails arrive.</li>
+        <li><dfn>To</dfn> is who the email is for. <dfn>Cc</dfn> ("copy") is people who should see it too. <dfn>Bcc</dfn> ("blind copy") is people who get it without the others seeing their address.</li>
+        <li>The <dfn>subject</dfn> is the short title of the email.</li>
+        <li>An <dfn>attachment</dfn> is a file sent with an email.</li>
+      </ul>
+
+      <h3>Why it matters</h3>
+      <p>Your Gmail account is your <strong>Google account</strong>. The same email and password open Drive, Docs, Sheets, Calendar, YouTube and Gemini. Keeping it safe (Level 6) protects all of them. Gmail is free and comes with 15 GB of storage, shared with Drive and Google Photos.</p>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You can explain the difference between To, Cc and Bcc.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What is Bcc for?</summary><p>Sending a copy without the other people seeing that address. Good for group emails to protect privacy.</p></details>
+        <details><summary>2. Why is your Gmail account so important?</summary><p>It is your Google account, the key to Drive, Docs, Calendar, YouTube and more.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-0" data-level="0"><label for="done-0">Mark Level 0 complete</label><span class="done-msg">Nice work! 🎉</span></div>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section class="level" id="level-1" aria-labelledby="h-l1">
+      <div class="level-head"><span class="badge">L1</span><div><h2 id="h-l1">Look around</h2><p class="sub">Sign in and learn the screen. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Open Gmail on your computer and phone, and know the main parts of the screen.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://mail.google.com" target="_blank" rel="noopener">mail.google.com</a> and sign in. No account? Make one free at <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">accounts.google.com/signup</a>.</li>
+        <li>Look at the left menu: <span class="ui">Compose</span>, <span class="ui">Inbox</span>, <span class="ui">Starred</span>, <span class="ui">Sent</span>, <span class="ui">Drafts</span>, and <span class="ui">More</span> (Spam, Trash, All Mail).</li>
+        <li>At the top of the inbox, you may see tabs: <span class="ui">Primary</span>, <span class="ui">Promotions</span>, <span class="ui">Social</span>, <span class="ui">Updates</span>. Gmail sorts mail into them by itself.</li>
+        <li>Click the gear (<span class="ui">Settings</span>) at the top right to change the look and density.</li>
+        <li><strong>Phone:</strong> install the <strong>Gmail</strong> app (it's often already there on Android) and sign in.</li>
+      </ol>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your inbox on both your computer and your phone, and you found Sent, Drafts and Spam.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Where do emails you wrote but didn't send go?</summary><p>Drafts.</p></details>
+        <details><summary>2. What does the Promotions tab hold?</summary><p>Sales and advertising emails that Gmail sorts there by itself.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-1" data-level="1"><label for="done-1">Mark Level 1 complete</label><span class="done-msg">Found your way! 🧭</span></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level" id="level-2" aria-labelledby="h-l2">
+      <div class="level-head"><span class="badge">L2</span><div><h2 id="h-l2">Write and send an email</h2><p class="sub">Your first message. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Send a clear email with a subject, a file and a signature.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Click <span class="ui">Compose</span>.</li>
+        <li>In <strong>To</strong>, type the address. Gmail suggests people you've emailed before.</li>
+        <li>Write a short, clear <strong>Subject</strong>: <code>Bible study moved to Thursday</code>.</li>
+        <li>Write the message: a greeting, the main point first, any details, then a kind closing.</li>
+        <li>To add a file, click the paperclip (<span class="ui">Attach files</span>). For a big file, use the Drive icon to send a link instead.</li>
+        <li>Click <span class="ui">Send</span>. Changed your mind? Click <span class="ui">Undo</span> in the box at the bottom left right away.</li>
+      </ol>
+
+      <h3>Add a signature</h3>
+      <ol class="steps" start="7">
+        <li>Gear → <span class="ui">See all settings</span> → <span class="ui">General</span> → <span class="ui">Signature</span> → <span class="ui">Create new</span>.</li>
+        <li>Type your name and, if you like, a phone number or a short line. Choose it as the default, then click <span class="ui">Save Changes</span> at the bottom.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Give yourself more time to undo: Settings → General → <span class="ui">Undo Send</span> → choose 30 seconds.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Putting a whole group's addresses in To or Cc, so everyone sees everyone's email. <strong>Fix:</strong> for group emails, put the addresses in <strong>Bcc</strong>.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>An email in your Sent folder with a clear subject, an attachment and your signature.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. How do you take back an email you just sent?</summary><p>Click Undo right away (within the undo time you set).</p></details>
+        <details><summary>2. How do you send a large file?</summary><p>Use the Drive icon to send a link instead of attaching it.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-2" data-level="2"><label for="done-2">Mark Level 2 complete</label><span class="done-msg">Sent! ✉️</span></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level" id="level-3" aria-labelledby="h-l3">
+      <div class="level-head"><span class="badge">L3</span><div><h2 id="h-l3">Read, reply and forward</h2><p class="sub">Keep the conversation going. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Reply, reply all and forward the right way, and open attachments safely.</p>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Button</th><th>Who gets it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ui">Reply</span></td><td>Only the person who sent it.</td></tr>
+          <tr><td><span class="ui">Reply all</span></td><td>The sender and everyone in To and Cc.</td></tr>
+          <tr><td><span class="ui">Forward</span></td><td>Someone new you type in. They see the original email.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Open an email. Gmail groups replies together into one <dfn>conversation</dfn>.</li>
+        <li>Click <span class="ui">Reply</span> at the bottom, type, and send.</li>
+        <li>Try a <strong>smart reply</strong>: the short suggested answers under some emails. Click one, edit it if needed, then send.</li>
+        <li>To open an attachment, click it to preview. Click the download arrow only if you trust the sender.</li>
+        <li>Click <span class="ui">Forward</span> to pass an email on, and add a short note at the top.</li>
+      </ol>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Hitting Reply all on a big group email to say "Thanks." <strong>Fix:</strong> use Reply unless everyone truly needs your answer.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A conversation with a reply you sent, and an email you forwarded with a note.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Who gets a Reply all?</summary><p>The sender and everyone in To and Cc.</p></details>
+        <details><summary>2. When should you download an attachment?</summary><p>Only when you trust the sender and were expecting it.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-3" data-level="3"><label for="done-3">Mark Level 3 complete</label><span class="done-msg">Replying like a pro! 💬</span></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level" id="level-4" aria-labelledby="h-l4">
+      <div class="level-head"><span class="badge">L4</span><div><h2 id="h-l4">Organize your inbox</h2><p class="sub">Labels, archive and filters. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Keep your inbox clean with archive, labels, stars and an automatic filter.</p>
+
+      <h3>The four moves</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Move</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Archive</strong> (box with down arrow)</td><td>Removes it from the inbox but keeps it forever in All Mail. Best for "done" emails.</td></tr>
+          <tr><td><strong>Delete</strong> (trash can)</td><td>Moves it to Trash, emptied after 30 days.</td></tr>
+          <tr><td><strong>Label</strong> (tag)</td><td>Like a folder. One email can have many labels.</td></tr>
+          <tr><td><strong>Star</strong> or <strong>Snooze</strong></td><td>Star marks it important. Snooze hides it until a time you pick.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Make a label: left menu → <span class="ui">Labels</span> <span class="ui">+</span> → name it <code>Bible Study</code>.</li>
+        <li>Open an email → click the label icon → tick <code>Bible Study</code>.</li>
+        <li>Make a <strong>filter</strong> so future emails sort themselves: open an email from someone → three dots → <span class="ui">Filter messages like these</span> → <span class="ui">Create filter</span> → tick <span class="ui">Apply the label</span> → choose the label → <span class="ui">Create filter</span>.</li>
+        <li>Archive every email you're done with. Aim for an inbox that only holds things still to do.</li>
+        <li>Unsubscribe from ads you don't want: open the email → click <span class="ui">Unsubscribe</span> next to the sender's name (or at the top).</li>
+      </ol>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A label with emails in it, a working filter, and a shorter inbox.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Archive or delete: which keeps the email?</summary><p>Archive. It stays in All Mail.</p></details>
+        <details><summary>2. What does a filter do?</summary><p>Sorts future emails automatically, for example by applying a label.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-4" data-level="4"><label for="done-4">Mark Level 4 complete</label><span class="done-msg">Organized! 🗂️</span></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="level" id="level-5" aria-labelledby="h-l5">
+      <div class="level-head"><span class="badge">L5</span><div><h2 id="h-l5">Find any email</h2><p class="sub">Search like a pro. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Find any email in seconds with search words.</p>
+
+      <h3>Search words</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type this</th><th>To find</th></tr></thead>
+        <tbody>
+          <tr><td><code>from:thomas</code></td><td>Emails from Thomas</td></tr>
+          <tr><td><code>to:johnny</code></td><td>Emails sent to Johnny</td></tr>
+          <tr><td><code>subject:zoom</code></td><td>Emails with "zoom" in the subject</td></tr>
+          <tr><td><code>has:attachment</code></td><td>Emails with files</td></tr>
+          <tr><td><code>filename:pdf</code></td><td>Emails with PDF files</td></tr>
+          <tr><td><code>after:2027/01/01</code></td><td>Emails after a date</td></tr>
+          <tr><td><code>is:unread</code></td><td>Unread emails</td></tr>
+          <tr><td><code>label:bible-study</code></td><td>Emails with a label</td></tr>
+        </tbody>
+      </table></div>
+      <p>Mix them: <code>from:thomas has:attachment after:2026/12/01</code>.</p>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Can't remember the words? Click the sliders icon in the search box for a fill-in-the-blanks search form.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You found an old email with an attachment from one person in one search.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. How do you find only unread emails?</summary><p>Search <code>is:unread</code>.</p></details>
+        <details><summary>2. How do you find emails with PDFs?</summary><p>Search <code>filename:pdf</code>.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-5" data-level="5"><label for="done-5">Mark Level 5 complete</label><span class="done-msg">Found it! 🔎</span></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section class="level" id="level-6" aria-labelledby="h-l6">
+      <div class="level-head"><span class="badge">L6</span><div><h2 id="h-l6">Stay safe: scams and security</h2><p class="sub">The most important level. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Spot scam emails, and lock down your account.</p>
+
+      <h3>Signs of a scam (phishing) email</h3>
+      <ul>
+        <li><strong>Pressure:</strong> "Your account will be closed today!" "Act now!"</li>
+        <li><strong>Asks for secrets:</strong> passwords, codes, bank or card numbers, gift cards. Real companies don't ask for these by email.</li>
+        <li><strong>Odd sender:</strong> the name says "PayPal," but the address is something like <code>support@paypa1-help.co</code>. Click the sender name to see the real address.</li>
+        <li><strong>Strange links:</strong> point at a link (don't click) to see where it really goes.</li>
+        <li><strong>Unexpected attachments</strong>, especially ones that end in <code>.zip</code> or ask you to "enable" something.</li>
+        <li><strong>A friend's email that sounds wrong</strong>, like asking you to buy gift cards. Call them to check.</li>
+      </ul>
+      <p>If it looks wrong: don't click, don't reply. Open the three dots → <span class="ui">Report phishing</span>, then delete it. When in doubt, go to the company's website yourself or call a number you already know.</p>
+
+      <h3>Lock down your account</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">myaccount.google.com/security</a>.</li>
+        <li>Turn on <strong>2-Step Verification</strong> (a code or phone prompt after your password), or set up a <strong>passkey</strong>.</li>
+        <li>Add a <strong>recovery phone and email</strong> so you can get back in if locked out.</li>
+        <li>Run the <strong>Security Checkup</strong> and fix anything it flags.</li>
+        <li>Use a strong password you use nowhere else. A password manager helps.</li>
+      </ol>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Never</span>share a verification code with anyone, even someone who says they are from Google or your bank. Google will never call or email you to ask for it.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>2-Step Verification on, a recovery phone and email set, and a green Security Checkup.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. An email says your account closes in 1 hour unless you click. What do you do?</summary><p>Don't click. Report phishing and delete it. Check by going to the real website yourself.</p></details>
+        <details><summary>2. Someone on the phone asks for the code Google just texted you. Do you give it?</summary><p>Never. Hang up.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-6" data-level="6"><label for="done-6">Mark Level 6 complete</label><span class="done-msg">Locked down! 🛡️</span></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section class="level" id="level-7" aria-labelledby="h-l7">
+      <div class="level-head"><span class="badge">L7</span><div><h2 id="h-l7">Hero level</h2><p class="sub">Save time every day.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Use time-savers: scheduled sends, templates, groups, vacation replies and AI help.</p>
+
+      <h3>Time-savers</h3>
+      <ul>
+        <li><strong>Schedule send:</strong> click the arrow next to <span class="ui">Send</span> → <span class="ui">Schedule send</span>, and pick a time, like a reminder the morning of Bible study.</li>
+        <li><strong>Templates:</strong> Settings → <span class="ui">Advanced</span> → turn on <span class="ui">Templates</span>. Then, in a draft, three dots → <span class="ui">Templates</span> → <span class="ui">Save draft as template</span>. Reuse it every week.</li>
+        <li><strong>Group emails:</strong> at <a href="https://contacts.google.com" target="_blank" rel="noopener">contacts.google.com</a>, add contacts to a <span class="ui">Label</span> like <code>Bible Study Group</code>. Type the label name in Bcc to email everyone at once.</li>
+        <li><strong>Vacation reply:</strong> Settings → General → <span class="ui">Vacation responder</span>, for automatic "I'm away" answers.</li>
+        <li><strong>Keyboard:</strong> Settings → General → turn on <span class="ui">Keyboard shortcuts</span>. Then <kbd>c</kbd> = compose, <kbd>r</kbd> = reply, <kbd>e</kbd> = archive, <kbd>/</kbd> = search.</li>
+      </ul>
+
+      <h3>AI help</h3>
+      <ul>
+        <li>Look for <span class="ui">Help me write</span> or the Gemini icon in Gmail (on many accounts) to draft or improve an email.</li>
+        <li>In Gemini or Claude with Gmail connected, ask: <code>Summarize my unread emails from this week.</code></li>
+        <li>Always read and edit AI drafts before you send them. You are responsible for what you send.</li>
+      </ul>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A scheduled email, a saved template and a contact group you emailed with Bcc.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. How do you send an email later?</summary><p>Arrow next to Send → Schedule send.</p></details>
+        <details><summary>2. How do you email a whole group privately?</summary><p>Make a contact label and put it in Bcc.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-7" data-level="7"><label for="done-7">Mark Level 7 complete</label><span class="done-msg">You're a Gmail hero! 🦸</span></div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="level" id="troubleshooting" aria-labelledby="h-tr">
+      <div class="level-head"><span class="badge">?</span><div><h2 id="h-tr">Troubleshooting</h2><p class="sub">Common problems and how to fix them.</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I didn't get an email someone sent</strong></td><td>It went to Spam or another tab</td><td>Check Spam, Promotions and All Mail. If it's in Spam, open it and click <span class="ui">Report not spam</span>.</td></tr>
+          <tr><td><strong>My email bounced back</strong></td><td>A typo in the address, or their box is full</td><td>Check every letter of the address and send again.</td></tr>
+          <tr><td><strong>The attachment is too big</strong></td><td>Over the 25 MB attachment limit</td><td>Use the Drive icon to send a link.</td></tr>
+          <tr><td><strong>An email disappeared</strong></td><td>Archived, deleted or filtered</td><td>Search All Mail, then check Trash (30 days).</td></tr>
+          <tr><td><strong>"Storage full"</strong></td><td>15 GB shared with Drive and Photos</td><td>Search <code>larger:10M</code>, delete big old emails, then empty Trash.</td></tr>
+          <tr><td><strong>I think I clicked a scam link</strong></td><td>Phishing</td><td>Change your Google password now, run the Security Checkup, and tell your bank if you typed card details.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Still stuck?</span>Search the <a href="https://support.google.com/mail" target="_blank" rel="noopener">Gmail Help Center</a>.</p></div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="level" id="cheat-sheet" aria-labelledby="h-cs">
+      <div class="level-head"><span class="badge">★</span><div><h2 id="h-cs">Cheat sheet</h2><p class="sub">Everything on one screen. Print this section for your desk.</p></div></div>
+      <div class="cheat">
+        <div><h4>Send</h4><ul><li>Compose → To, Subject, message</li><li>Group email? Use Bcc</li><li>Paperclip or Drive link</li><li>Undo right after Send</li><li>Schedule send</li></ul></div>
+        <div><h4>Organize</h4><ul><li>Archive = done, kept forever</li><li>Labels and stars</li><li>Filter messages like these</li><li>Unsubscribe from ads</li></ul></div>
+        <div><h4>Search</h4><ul><li><code>from:</code> <code>to:</code> <code>subject:</code></li><li><code>has:attachment</code></li><li><code>after:2027/01/01</code></li><li><code>is:unread</code> <code>larger:10M</code></li></ul></div>
+        <div><h4>Stay safe</h4><ul><li>Pressure + secrets = scam</li><li>Check the real sender address</li><li>Report phishing</li><li>2-Step Verification on</li><li>Never share codes</li></ul></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="level" id="glossary" aria-labelledby="h-gl">
+      <div class="level-head"><span class="badge">A–Z</span><div><h2 id="h-gl">Glossary</h2><p class="sub">Every term in this guide, in plain English.</p></div></div>
+      <dl class="gloss">
+        <dt>2-Step Verification</dt><dd>A second check after your password, like a code or phone prompt.</dd>
+        <dt>Archive</dt><dd>Remove an email from the inbox but keep it in All Mail.</dd>
+        <dt>Attachment</dt><dd>A file sent with an email.</dd>
+        <dt>Bcc</dt><dd>Blind copy: recipients others can't see.</dd>
+        <dt>Cc</dt><dd>Copy: people who should see the email too.</dd>
+        <dt>Conversation</dt><dd>An email and all its replies grouped together.</dd>
+        <dt>Draft</dt><dd>An email you started but haven't sent.</dd>
+        <dt>Filter</dt><dd>A rule that sorts incoming emails automatically.</dd>
+        <dt>Inbox</dt><dd>Where new emails arrive.</dd>
+        <dt>Label</dt><dd>A tag, like a folder. One email can have several.</dd>
+        <dt>Phishing</dt><dd>A scam email that tries to steal passwords, money or information.</dd>
+        <dt>Signature</dt><dd>Text added automatically at the end of your emails.</dd>
+        <dt>Snooze</dt><dd>Hide an email until a time you choose.</dd>
+        <dt>Spam</dt><dd>Junk or unwanted email.</dd>
+        <dt>Template</dt><dd>A saved email you can reuse.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Gmail: Zero to Hero · A beginner's guide. Google changes Gmail's menus from time to time, so when in doubt, check the <a href="https://support.google.com/mail" target="_blank" rel="noopener">Gmail Help Center</a>.</p>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var root = document.documentElement;
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+    themeIcon.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = store.get("ghp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("ghp-theme", next);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var toc = document.getElementById("toc");
+  var scrim = document.getElementById("scrim");
+  function setMenu(open){
+    toc.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close table of contents" : "Open table of contents");
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!toc.classList.contains("open")); });
+  scrim.addEventListener("click", function(){ setMenu(false); });
+  toc.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && toc.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* Reading progress + back to top */
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    toTop.classList.toggle("show", window.scrollY > 800);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand").focus();
+  });
+
+  /* Scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 140, current = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function(a, i){
+      a.classList.toggle("active", i === current);
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Level completion */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".complete input"));
+  var KEY = "ghp-complete";
+  var done = {};
+  try { done = JSON.parse(store.get(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  function refresh(){
+    var count = 0;
+    boxes.forEach(function(b){
+      var lvl = b.getAttribute("data-level");
+      b.checked = !!done[lvl];
+      if (b.checked) count++;
+      var link = document.querySelector('#tocList a[href="#level-' + lvl + '"]');
+      if (link) {
+        link.classList.toggle("done", b.checked);
+        link.querySelector(".dot").textContent = b.checked ? "✓" : lvl;
+      }
+    });
+    document.getElementById("overallText").textContent = count + " of " + boxes.length + " levels complete";
+    document.getElementById("overallMeter").style.width = (count / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      done[b.getAttribute("data-level")] = b.checked;
+      store.set(KEY, JSON.stringify(done));
+      refresh();
+    });
+  });
+  refresh();
+
+  /* Syntax coloring (works on already-escaped text) */
+  function highlight(code){
+    var lang = code.getAttribute("data-lang");
+    var src = code.innerHTML, out = src;
+    if (lang === "html") {
+      out = src.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;[!?\/]?[\w:-]+)|("[^"\n]*")|(\s)([\w:-]+)(?==)/g, function(m, com, tag, str, sp, attr){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (tag) return '<span class="tok-tag">' + tag + '</span>';
+        if (str) return '<span class="tok-str">' + str + '</span>';
+        if (attr) return sp + '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }).replace(/(\??\/?&gt;)/g, '<span class="tok-tag">$1</span>');
+    } else if (lang === "css") {
+      out = src.replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,6})/g, function(m, com, prop, hex){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (prop) return '<span class="tok-attr">' + prop + '</span>';
+        if (hex) return '<span class="tok-str">' + hex + '</span>';
+        return m;
+      });
+    } else if (lang === "shell") {
+      out = src.split("\n").map(function(line){
+        if (/^\s*#/.test(line)) return '<span class="tok-com">' + line + '</span>';
+        return line.replace(/^(\s*)(git|cd|dig)\b/, '$1<span class="tok-cmd">$2</span>')
+                   .replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+      }).join("\n");
+    } else if (lang === "yaml") {
+      out = src.replace(/^([\w-]+)(:)/gm, '<span class="tok-attr">$1</span>$2');
+    }
+    code.innerHTML = out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("pre code[data-lang]"), highlight);
+
+  /* Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.closest(".code").querySelector("code").textContent;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch(e){ btn.textContent = "Press Ctrl+C"; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
